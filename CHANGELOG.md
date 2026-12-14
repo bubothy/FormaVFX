@@ -7,5 +7,9 @@
 - TypeScript build and five automated core tests.
 - GitHub Pages deployment workflow; run 8 completed successfully.
 
-## Planned: Foundation 0.3
-Professional editor layout, accessible controls, resizable panels, and original Forma logo adaptation. The 3D renderer remains planned for Foundation 0.4.
+## Foundation 0.3 — In development
+- Refined navy workspace, hierarchy and inspector styling.
+- Adjustable desktop panel widths via Layout menu.
+- Keyboard focus indicators, Space playback shortcut and Escape to close Layout.
+- Pending: original logo adaptation, asset browser, timeline and browser regression tests.
+- 3D renderer remains planned for Foundation 0.4.
