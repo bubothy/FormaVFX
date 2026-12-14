@@ -1,0 +1,6 @@
+import type {Emitter} from './project.js';
+export class Engine { count=0; private carry=0; readonly capacity:number; readonly x:Float32Array; readonly y:Float32Array; readonly vx:Float32Array; readonly vy:Float32Array; readonly age:Float32Array; readonly life:Float32Array; readonly size:Float32Array; readonly colors:string[]; private arrays:Float32Array[];
+constructor(capacity=2500,private random=Math.random){this.capacity=capacity;this.arrays=Array.from({length:7},()=>new Float32Array(capacity));[this.x,this.y,this.vx,this.vy,this.age,this.life,this.size]=this.arrays;this.colors=new Array(capacity);}
+reset(){this.count=0;this.carry=0;}
+step(dt:number,p:Emitter){if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.05);this.carry+=p.rate*dt;const n=Math.floor(this.carry);this.carry-=n;for(let j=0;j<n&&this.count<this.capacity;j++){const i=this.count++,a=-Math.PI/2+(this.random()-.5)*p.spread*Math.PI/180;this.x[i]=this.y[i]=this.age[i]=0;this.vx[i]=Math.cos(a)*p.speed;this.vy[i]=Math.sin(a)*p.speed;this.life[i]=p.life;this.size[i]=p.size;this.colors[i]=p.color;}for(let i=0;i<this.count;){this.age[i]+=dt;if(this.age[i]>=this.life[i]){const last=--this.count;for(const a of this.arrays)a[i]=a[last];this.colors[i]=this.colors[last];continue;}this.vy[i]+=p.gravity*dt;this.x[i]+=this.vx[i]*dt;this.y[i]+=this.vy[i]*dt;i++;}}
+}
